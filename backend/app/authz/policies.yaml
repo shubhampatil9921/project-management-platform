@@ -1,0 +1,126 @@
+# Policy-Based Access Control (PBAC) rules.
+#
+# Each policy targets one `action` on one `resource_type`. Evaluation is
+# default-deny with deny-overrides: a request is allowed only if at least one
+# `allow` policy matches and no `deny` policy matches.
+#
+# Conditions are small expression trees:
+#   leaf:  {attr: <path>, op: <operator>, ref: <path> | value: <literal>}
+#   group: {all: [...]} | {any: [...]} | {not: {...}}
+# Paths start with `subject.` (the requesting user) or `resource.` (attributes
+# built by app/authz/resources.py).
+# Operators: eq, ne, in, not_in, is_null, is_not_null, is_true, is_false
+version: 1
+policies:
+  # ----------------------------------------------------------- Projects
+  - id: project-view
+    action: project:view
+    resource_type: project
+    effect: allow
+    description: A user can only view projects of which they are a member.
+    deny_message: You must be a member of this project to view it.
+    conditions:
+      attr: subject.id
+      op: in
+      ref: resource.member_ids
+
+  - id: project-update
+    action: project:update
+    resource_type: project
+    effect: allow
+    description: Only the project owner may update project details.
+    deny_message: Only the project owner can update this project.
+    conditions:
+      attr: subject.id
+      op: eq
+      ref: resource.owner_id
+
+  - id: project-delete
+    action: project:delete
+    resource_type: project
+    effect: allow
+    description: Only the project owner may delete a project.
+    deny_message: Only the project owner can delete this project.
+    conditions:
+      attr: subject.id
+      op: eq
+      ref: resource.owner_id
+
+  - id: project-manage-members
+    action: project:manage_members
+    resource_type: project
+    effect: allow
+    description: Only the project owner may add or remove members.
+    deny_message: Only the project owner can manage project members.
+    conditions:
+      attr: subject.id
+      op: eq
+      ref: resource.owner_id
+
+  # -------------------------------------------------------------- Tasks
+  - id: task-create
+    action: task:create
+    resource_type: project
+    effect: allow
+    description: Only project members may create tasks.
+    deny_message: Only project members can create tasks.
+    conditions:
+      attr: subject.id
+      op: in
+      ref: resource.member_ids
+
+  - id: task-view
+    action: task:view
+    resource_type: task
+    effect: allow
+    description: Members of the task's project may view the task.
+    deny_message: You must be a member of this task's project to view it.
+    conditions:
+      attr: subject.id
+      op: in
+      ref: resource.project_member_ids
+
+  - id: task-update
+    action: task:update
+    resource_type: task
+    effect: allow
+    description: A task may be updated by its creator or by its assignee.
+    deny_message: Only the task creator or the assignee can update this task.
+    conditions:
+      any:
+        - attr: subject.id
+          op: eq
+          ref: resource.created_by_id
+        - attr: subject.id
+          op: eq
+          ref: resource.assignee_id
+
+  - id: task-delete
+    action: task:delete
+    resource_type: task
+    effect: allow
+    description: A task may be deleted only while in Todo, and only by the project owner.
+    deny_message: A task can only be deleted by the project owner while its status is Todo.
+    conditions:
+      all:
+        - attr: resource.status
+          op: eq
+          value: todo
+        - attr: subject.id
+          op: eq
+          ref: resource.project_owner_id
+
+  - id: task-complete
+    action: task:complete
+    resource_type: task
+    effect: allow
+    description: A task may be marked Completed only if it has an assignee and all required information is filled in.
+    deny_message: >-
+      A task can only be completed when it has an assignee and all required
+      fields (title, description, due date) are filled in.
+    conditions:
+      all:
+        - attr: resource.assignee_id
+          op: is_not_null
+        - attr: resource.required_fields_complete
+          op: is_true
