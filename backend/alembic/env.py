@@ -6,6 +6,7 @@ from sqlalchemy import engine_from_config, pool
 import app.models  # noqa: F401  (registers tables on Base.metadata)
 from app.core.config import settings
 from app.db.base import Base
+from app.db.session import _connect_args
 
 config = context.config
 if config.config_file_name:
@@ -21,7 +22,7 @@ def run_migrations_offline() -> None:
 
 
 def run_migrations_online() -> None:
-    connectable = engine_from_config(config.get_section(config.config_ini_section), prefix="sqlalchemy.", poolclass=pool.NullPool)
+    connectable = engine_from_config(config.get_section(config.config_ini_section), prefix="sqlalchemy.", poolclass=pool.NullPool, connect_args=_connect_args())
     with connectable.connect() as connection:
         context.configure(connection=connection, target_metadata=target_metadata, compare_type=True)
         with context.begin_transaction():
