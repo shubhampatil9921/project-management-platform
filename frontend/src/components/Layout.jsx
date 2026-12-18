@@ -19,10 +19,11 @@ export default function Layout() {
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-6">
-            <NavLink to="/" className="flex items-center gap-2 text-lg font-bold tracking-tight">
+            <NavLink to="/" className="hidden md:flex items-center gap-2 text-lg font-bold tracking-tight">
               <span className="flex h-7 w-7 items-center justify-center rounded-md bg-teal-700 text-white">✓</span>
               Taskboard
             </NavLink>
+            <span className="flex md:hidden h-7 w-7 items-center justify-center rounded-md bg-teal-700 text-white">✓</span>
             <nav className="flex gap-1" aria-label="Main">
               <NavLink to="/" end className={link}>Dashboard</NavLink>
               <NavLink to="/projects" className={link}>Projects</NavLink>

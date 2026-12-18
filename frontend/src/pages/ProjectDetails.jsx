@@ -73,9 +73,11 @@ export default function ProjectDetails() {
         <div className="mt-4 max-w-sm"><ProgressBar value={project.completed_task_count} max={project.task_count} /></div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
-        <TasksSection key={project.id} project={project} members={members} onTasksChanged={reloadProject} />
-        <aside className="lg:order-last"><MembersPanel project={project} members={members} onChanged={reloadAll} /></aside>
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="min-w-0">
+          <TasksSection key={project.id} project={project} members={members} onTasksChanged={reloadProject} />
+        </div>
+        <aside className="min-w-0 lg:order-last"><MembersPanel project={project} members={members} onChanged={reloadAll} /></aside>
       </div>
 
       {showEdit && <ProjectFormModal project={project} onSubmit={updateProject} onClose={() => setShowEdit(false)} />}
