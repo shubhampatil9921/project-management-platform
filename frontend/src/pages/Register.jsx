@@ -25,7 +25,7 @@ export default function Register() {
     <AuthShell
       title="Create your account"
       subtitle="Start organising projects and tasks with your team."
-      footer={<>Already registered? <Link to="/login" className="font-medium text-teal-700 hover:underline">Log in</Link></>}
+      footer={<>Already registered? <Link to="/login" className="font-medium text-brand hover:underline">Log in</Link></>}
     >
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
         {registerError && <Alert>{registerError.msg}</Alert>}

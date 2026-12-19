@@ -46,21 +46,21 @@ export default function MembersPanel({ project, members, onChanged }) {
   };
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-5" aria-labelledby="members-heading">
-      <h2 id="members-heading" className="text-base font-semibold">Members <span className="text-slate-400">({members.length})</span></h2>
+    <section className="rounded-xl border border-line bg-surface p-5" aria-labelledby="members-heading">
+      <h2 id="members-heading" className="text-base font-semibold">Members <span className="text-ink-4">({members.length})</span></h2>
 
-      <ul className="mt-3 divide-y divide-slate-100">
+      <ul className="mt-3 divide-y divide-line-soft">
         {members.map((m) => (
           <li key={m.user.id} className="flex items-center justify-between gap-2 py-2">
             <div className="flex min-w-0 items-center gap-2">
               <Avatar name={m.user.full_name} />
               <div className="min-w-0">
                 <p className="truncate text-sm font-medium">{m.user.full_name}</p>
-                <p className="truncate text-xs text-slate-500">{m.user.email}</p>
+                <p className="truncate text-xs text-ink-3">{m.user.email}</p>
               </div>
             </div>
             {m.is_owner ? (
-              <span className="rounded-full bg-slate-900 px-2 py-0.5 text-xs font-medium text-white">Owner</span>
+              <span className="rounded-full bg-ink px-2 py-0.5 text-xs font-medium text-surface">Owner</span>
             ) : (
               canManage && (
                 <Button variant="ghost" size="sm" aria-label={`Remove ${m.user.full_name}`} onClick={() => setToRemove(m)}>Remove</Button>
@@ -71,18 +71,18 @@ export default function MembersPanel({ project, members, onChanged }) {
       </ul>
 
       {canManage && (
-        <div className="mt-4 border-t border-slate-100 pt-4">
+        <div className="mt-4 border-t border-line-soft pt-4">
           <Input label="Add a member" placeholder="Search by name or email" value={query} onChange={(e) => setQuery(e.target.value)} />
           {debounced.length >= 2 && !usersApi.isLoading && results.length === 0 && (
-            <p className="mt-2 text-xs text-slate-500">No matching users to add.</p>
+            <p className="mt-2 text-xs text-ink-3">No matching users to add.</p>
           )}
           {results.length > 0 && (
-            <ul className="mt-2 divide-y divide-slate-100 rounded-lg border border-slate-200">
+            <ul className="mt-2 divide-y divide-line-soft rounded-lg border border-line">
               {results.map((u) => (
                 <li key={u.id} className="flex items-center justify-between gap-2 px-3 py-2">
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium">{u.full_name}</p>
-                    <p className="truncate text-xs text-slate-500">{u.email}</p>
+                    <p className="truncate text-xs text-ink-3">{u.email}</p>
                   </div>
                   <Button size="sm" loading={addApi.isLoading} onClick={() => add(u)}>Add</Button>
                 </li>

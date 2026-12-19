@@ -27,7 +27,7 @@ export function ToastProvider({ children }) {
             key={t.id}
             role={t.type === 'error' ? 'alert' : 'status'}
             className={`flex items-start justify-between gap-3 rounded-lg border px-4 py-3 text-sm shadow-lg ${
-              t.type === 'error' ? 'border-red-200 bg-red-50 text-red-800' : 'border-teal-200 bg-teal-50 text-teal-900'
+              t.type === 'error' ? 'border-red-200 bg-red-50 text-red-800 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300' : 'border-brand/30 bg-brand-soft text-ink'
             }`}
           >
             <span>{t.message}</span>

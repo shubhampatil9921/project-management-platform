@@ -22,7 +22,7 @@ export default function Login() {
     <AuthShell
       title="Welcome back"
       subtitle="Log in to see your projects and tasks."
-      footer={<>New here? <Link to="/register" className="font-medium text-teal-700 hover:underline">Create an account</Link></>}
+      footer={<>New here? <Link to="/register" className="font-medium text-brand hover:underline">Create an account</Link></>}
     >
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
         {loginError && <Alert>{loginError.msg}</Alert>}

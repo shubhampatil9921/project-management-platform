@@ -1,13 +1,66 @@
 @import '@fontsource-variable/hanken-grotesk';
 @import 'tailwindcss';
 
-@theme {
-  --font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+/* `dark` class on <html> switches the theme (see ThemeContext + the inline script in index.html). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --c-canvas: #f4f6f8;
+  --c-surface: #ffffff;
+  --c-sunken: #f8fafc;
+  --c-subtle: #f1f5f9;
+  --c-track: #e2e8f0;
+  --c-line: #e2e8f0;
+  --c-line-strong: #cbd5e1;
+  --c-line-soft: #eef2f6;
+  --c-ink: #0f172a;
+  --c-ink-2: #475569;
+  --c-ink-3: #5b6b81;
+  --c-ink-4: #77869b;
+  --c-brand: #0f766e;
+  --c-brand-soft: #ccfbf1;
 }
 
+.dark {
+  --c-canvas: #0b1118;
+  --c-surface: #121a24;
+  --c-sunken: #172130;
+  --c-subtle: #1c2838;
+  --c-track: #263548;
+  --c-line: #243247;
+  --c-line-strong: #34465e;
+  --c-line-soft: #1b2636;
+  --c-ink: #e8edf3;
+  --c-ink-2: #b4c0cf;
+  --c-ink-3: #8f9db2;
+  --c-ink-4: #75849a;
+  --c-brand: #2dd4bf;
+  --c-brand-soft: rgb(45 212 191 / 0.14);
+}
+
+@theme inline {
+  --font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-canvas: var(--c-canvas);
+  --color-surface: var(--c-surface);
+  --color-sunken: var(--c-sunken);
+  --color-subtle: var(--c-subtle);
+  --color-track: var(--c-track);
+  --color-line: var(--c-line);
+  --color-line-strong: var(--c-line-strong);
+  --color-line-soft: var(--c-line-soft);
+  --color-ink: var(--c-ink);
+  --color-ink-2: var(--c-ink-2);
+  --color-ink-3: var(--c-ink-3);
+  --color-ink-4: var(--c-ink-4);
+  --color-brand: var(--c-brand);
+  --color-brand-soft: var(--c-brand-soft);
+}
+
+html.dark { color-scheme: dark; }
+
 body {
-  background: #f5f6f8;
-  color: #0f172a;
+  background: var(--c-canvas);
+  color: var(--c-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }

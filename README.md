@@ -33,7 +33,7 @@ A lightweight project management app inspired by Jira and Trello. People registe
 
 **Dashboard:** total projects, active projects, total tasks, completed tasks and pending tasks, plus overdue tasks, tasks assigned to you, and recent projects.
 
-**Frontend UX:** login, registration, dashboard, project list, project details, task details; form validation, loading indicators, empty states, error states with retry, toast feedback, confirm dialogs, and a responsive layout. Task status can change from a dropdown or by **drag and drop** on a Kanban board.
+**Frontend UX:** login, registration, dashboard, project list, project details, task details; form validation, loading indicators, empty states, error states with retry, toast feedback, confirm dialogs, and a responsive layout with a sidebar for navigation, and a Light / Dark / System theme. Task status can change from a dropdown or by **drag and drop** on a Kanban board.
 
 **Authorization:** nine policies in a YAML file, evaluated by a small engine behind a single `authorize(user, action, resource)` call.
 
@@ -103,7 +103,7 @@ project-management-platform/
 ├── frontend/
 │   ├── src/
 │   │   ├── components/     UI kit, forms, task board, members panel
-│   │   ├── context/        auth and toast providers
+│   │   ├── context/        auth, toast and theme providers
 │   │   ├── hooks/          useApi, useDebounce
 │   │   ├── pages/          Login, Register, Dashboard, Projects, ProjectDetails, TaskDetails
 │   │   └── utils/          token storage, formatting helpers
@@ -368,12 +368,12 @@ curl -X POST http://localhost:8000/api/v1/projects/1/tasks -H "Authorization: Be
 
 ```bash
 cd backend && pytest               # 37 tests, in-memory SQLite, no MySQL needed
-cd frontend && npm test            # 11 tests: useApi hook and form validation
+cd frontend && npm test            # 13 tests: useApi hook, form validation, theme switching
 cd frontend && npm run test:live   # full UI journey against a running API (CORS must allow http://localhost:3000)
 ```
 
 - **Backend:** registration, login and logout; every policy through the real API; the policy engine on its own (default deny, deny overrides, nested groups, invalid configuration); filters, search and pagination; cascades; dashboard counts.
-- **Frontend:** the `useApi` hook (URL building, empty parameters, token header, error parsing, 401 handling, 204 and network failure) and the login and registration forms. The live test registers a user, creates a project and a task, checks that a policy-denied completion is reverted, uses the board view, opens the task page and logs out.
+- **Frontend:** theme switching, the `useApi` hook (URL building, empty parameters, token header, error parsing, 401 handling, 204 and network failure) and the login and registration forms. The live test registers a user, creates a project and a task, checks that a policy-denied completion is reverted, uses the board view, opens the task page and logs out.
 
 ## Assumptions made
 

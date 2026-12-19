@@ -91,13 +91,13 @@ export default function TasksSection({ project, members, onTasksChanged }) {
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <h2 id="tasks-heading" className="text-lg font-semibold">Tasks</h2>
         <div className="flex items-center gap-2">
-          <div className="inline-flex rounded-lg border border-slate-300 bg-white p-0.5" role="group" aria-label="View">
+          <div className="inline-flex rounded-lg border border-line-strong bg-surface p-0.5" role="group" aria-label="View">
             {[['list', 'List'], ['board', 'Board']].map(([v, label]) => (
               <button
                 key={v}
                 onClick={() => setView(v)}
                 aria-pressed={view === v}
-                className={cx('rounded-md px-3 py-1 text-sm font-medium', view === v ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100')}
+                className={cx('rounded-md px-3 py-1 text-sm font-medium', view === v ? 'bg-ink text-surface' : 'text-ink-2 hover:bg-subtle')}
               >
                 {label}
               </button>
@@ -107,7 +107,7 @@ export default function TasksSection({ project, members, onTasksChanged }) {
         </div>
       </div>
 
-      <div className="mb-4 grid gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="mb-4 grid gap-3 rounded-xl border border-line bg-surface p-4 sm:grid-cols-2 lg:grid-cols-5">
         <div className="sm:col-span-2 lg:col-span-1">
           <Input aria-label="Search tasks" placeholder="Search tasks…" value={search} onChange={onFilter(setSearch)} />
         </div>
@@ -149,18 +149,18 @@ export default function TasksSection({ project, members, onTasksChanged }) {
           {tasksApi.error && <div className="mb-3"><Alert>{tasksApi.error.msg}</Alert></div>}
           {isList ? (
             <>
-              <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+              <div className="overflow-x-auto rounded-xl border border-line bg-surface">
                 <table className="w-full min-w-[40rem] text-left text-sm">
-                  <thead className="border-b border-slate-200 bg-slate-50 text-slate-600">
+                  <thead className="border-b border-line bg-sunken text-ink-2">
                     <tr>
                       {['Task', 'Status', 'Priority', 'Assignee', 'Due'].map((h) => <th key={h} scope="col" className="px-4 py-2.5 font-medium">{h}</th>)}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-line-soft">
                     {items.map((t) => (
-                      <tr key={t.id} className="hover:bg-slate-50">
+                      <tr key={t.id} className="hover:bg-sunken">
                         <td className="max-w-xs px-4 py-3">
-                          <Link to={`/tasks/${t.id}`} className="font-medium text-slate-900 hover:text-teal-700 hover:underline">{t.title}</Link>
+                          <Link to={`/tasks/${t.id}`} className="font-medium text-ink hover:text-brand hover:underline">{t.title}</Link>
                         </td>
                         <td className="px-4 py-3">
                           <select
@@ -168,16 +168,16 @@ export default function TasksSection({ project, members, onTasksChanged }) {
                             value={t.status}
                             disabled={!t.permissions.can_update}
                             onChange={(e) => changeStatus(t, e.target.value)}
-                            className="rounded-md border border-slate-300 bg-white px-2 py-1 text-sm disabled:bg-slate-50 disabled:text-slate-500"
+                            className="rounded-md border border-line-strong bg-surface px-2 py-1 text-sm disabled:bg-sunken disabled:text-ink-3"
                           >
                             {STATUSES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
                           </select>
                         </td>
                         <td className="px-4 py-3"><PriorityBadge priority={t.priority} /></td>
                         <td className="px-4 py-3">
-                          {t.assignee ? <span className="flex items-center gap-2"><Avatar name={t.assignee.full_name} />{t.assignee.full_name}</span> : <span className="text-slate-400">Unassigned</span>}
+                          {t.assignee ? <span className="flex items-center gap-2"><Avatar name={t.assignee.full_name} />{t.assignee.full_name}</span> : <span className="text-ink-4">Unassigned</span>}
                         </td>
-                        <td className={cx('px-4 py-3', isOverdue(t.due_date, t.status) ? 'font-semibold text-red-600' : 'text-slate-600')}>{formatDay(t.due_date)}</td>
+                        <td className={cx('px-4 py-3', isOverdue(t.due_date, t.status) ? 'font-semibold text-red-600 dark:text-red-400' : 'text-ink-2')}>{formatDay(t.due_date)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -187,10 +187,10 @@ export default function TasksSection({ project, members, onTasksChanged }) {
             </>
           ) : (
             <>
-              <p className="mb-2 text-xs text-slate-500">Drag a card to another column to change its status.</p>
+              <p className="mb-2 text-xs text-ink-3">Drag a card to another column to change its status.</p>
               <KanbanBoard tasks={boardTasks} onMove={changeStatus} />
               {result.total > BOARD_LIMIT && (
-                <p className="mt-3 text-xs text-slate-500">Showing the first {BOARD_LIMIT} of {result.total} tasks. Use the filters or the list view to see the rest.</p>
+                <p className="mt-3 text-xs text-ink-3">Showing the first {BOARD_LIMIT} of {result.total} tasks. Use the filters or the list view to see the rest.</p>
               )}
             </>
           )}

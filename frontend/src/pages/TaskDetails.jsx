@@ -9,8 +9,8 @@ import { Avatar, Button, ConfirmDialog, ErrorState, PageSpinner, PriorityBadge, 
 function Detail({ label, children }) {
   return (
     <div>
-      <dt className="text-xs font-medium text-slate-500">{label}</dt>
-      <dd className="mt-1 text-sm text-slate-900">{children}</dd>
+      <dt className="text-xs font-medium text-ink-3">{label}</dt>
+      <dd className="mt-1 text-sm text-ink">{children}</dd>
     </div>
   );
 }
@@ -59,7 +59,7 @@ export default function TaskDetails() {
   if (taskApi.error && !task) {
     return (
       <ErrorState message={taskApi.error.msg} onRetry={[403, 404].includes(taskApi.error.status) ? undefined : () => taskApi.makeCall()}>
-        <Link to="/projects" className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-50">Back to projects</Link>
+        <Link to="/projects" className="rounded-lg border border-line-strong bg-surface px-4 py-2 text-sm font-medium hover:bg-sunken">Back to projects</Link>
       </ErrorState>
     );
   }
@@ -69,11 +69,11 @@ export default function TaskDetails() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <Link to={`/projects/${task.project_id}`} className="text-sm text-slate-500 hover:text-teal-700 hover:underline">
+      <Link to={`/projects/${task.project_id}`} className="text-sm text-ink-3 hover:text-brand hover:underline">
         ← {project ? project.name : 'Back to project'}
       </Link>
 
-      <div className="rounded-xl border border-slate-200 bg-white p-6">
+      <div className="rounded-xl border border-line bg-surface p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <h1 className="min-w-0 text-2xl font-bold tracking-tight">{task.title}</h1>
           <div className="flex gap-2">
@@ -97,7 +97,7 @@ export default function TaskDetails() {
                 value={task.status}
                 onChange={changeStatus}
                 disabled={updateApi.isLoading}
-                className="rounded-md border border-slate-300 bg-white px-2 py-1 text-sm"
+                className="rounded-md border border-line-strong bg-surface px-2 py-1 text-sm"
               >
                 {STATUSES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
               </select>
@@ -107,20 +107,20 @@ export default function TaskDetails() {
           </Detail>
           <Detail label="Priority"><PriorityBadge priority={task.priority} /></Detail>
           <Detail label="Assignee">
-            {task.assignee ? <span className="flex items-center gap-2"><Avatar name={task.assignee.full_name} />{task.assignee.full_name}</span> : <span className="text-slate-400">Unassigned</span>}
+            {task.assignee ? <span className="flex items-center gap-2"><Avatar name={task.assignee.full_name} />{task.assignee.full_name}</span> : <span className="text-ink-4">Unassigned</span>}
           </Detail>
           <Detail label="Created by">
             <span className="flex items-center gap-2"><Avatar name={task.creator.full_name} />{task.creator.full_name}</span>
           </Detail>
-          <Detail label="Due date"><span className={cx(overdue && 'font-semibold text-red-600')}>{formatDay(task.due_date)}{overdue && ' (overdue)'}</span></Detail>
+          <Detail label="Due date"><span className={cx(overdue && 'font-semibold text-red-600 dark:text-red-400')}>{formatDay(task.due_date)}{overdue && ' (overdue)'}</span></Detail>
           <Detail label="Completed">{formatDateTime(task.completed_at)}</Detail>
           <Detail label="Created">{formatDateTime(task.created_at)}</Detail>
           <Detail label="Last updated">{formatDateTime(task.updated_at)}</Detail>
         </dl>
 
-        <div className="mt-6 border-t border-slate-100 pt-5">
-          <h2 className="text-xs font-medium text-slate-500">Description</h2>
-          <p className="mt-1 whitespace-pre-line text-sm text-slate-700">{task.description || 'No description yet.'}</p>
+        <div className="mt-6 border-t border-line-soft pt-5">
+          <h2 className="text-xs font-medium text-ink-3">Description</h2>
+          <p className="mt-1 whitespace-pre-line text-sm text-ink-2">{task.description || 'No description yet.'}</p>
         </div>
       </div>
 

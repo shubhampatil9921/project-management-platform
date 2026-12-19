@@ -13,22 +13,22 @@ function TaskCard({ task, dragging = false, overlay = false }) {
   return (
     <div
       className={cx(
-        'rounded-lg border bg-white p-3 text-left shadow-sm',
-        overlay ? 'rotate-1 border-teal-500 shadow-lg' : 'border-slate-200',
+        'rounded-lg border bg-surface p-3 text-left shadow-sm',
+        overlay ? 'rotate-1 border-brand shadow-lg' : 'border-line',
         dragging && 'opacity-40'
       )}
     >
-      <Link to={`/tasks/${task.id}`} className="block text-sm font-medium text-slate-900 hover:text-teal-700 hover:underline">
+      <Link to={`/tasks/${task.id}`} className="block text-sm font-medium text-ink hover:text-brand hover:underline">
         {task.title}
       </Link>
       <div className="mt-2 flex flex-wrap items-center gap-2">
         <PriorityBadge priority={task.priority} />
         {task.due_date && (
-          <span className={cx('text-xs', overdue ? 'font-semibold text-red-600' : 'text-slate-500')}>
+          <span className={cx('text-xs', overdue ? 'font-semibold text-red-600 dark:text-red-400' : 'text-ink-3')}>
             {overdue ? 'Overdue · ' : 'Due '}{formatDay(task.due_date)}
           </span>
         )}
-        <span className="ml-auto">{task.assignee ? <Avatar name={task.assignee.full_name} className="h-6 w-6 text-[10px]" /> : <span className="text-xs text-slate-400">Unassigned</span>}</span>
+        <span className="ml-auto">{task.assignee ? <Avatar name={task.assignee.full_name} className="h-6 w-6 text-[10px]" /> : <span className="text-xs text-ink-4">Unassigned</span>}</span>
       </div>
     </div>
   );
@@ -59,16 +59,16 @@ function Column({ status, label, tasks }) {
     <section
       ref={setNodeRef}
       aria-label={`${label} column`}
-      className={cx('flex min-h-48 flex-col rounded-xl border bg-slate-100/70 p-3 transition-colors', isOver ? 'border-teal-500 bg-teal-50' : 'border-slate-200')}
+      className={cx('flex min-h-48 flex-col rounded-xl border bg-subtle/70 p-3 transition-colors', isOver ? 'border-brand bg-brand-soft' : 'border-line')}
     >
       <header className="mb-3 flex items-center gap-2">
         <span className={cx('h-2.5 w-2.5 rounded-full', COLUMN_ACCENT[status])} />
         <h3 className="text-sm font-semibold">{label}</h3>
-        <span className="ml-auto rounded-full bg-white px-2 py-0.5 text-xs font-medium text-slate-600">{tasks.length}</span>
+        <span className="ml-auto rounded-full bg-surface px-2 py-0.5 text-xs font-medium text-ink-2">{tasks.length}</span>
       </header>
       <div className="flex flex-1 flex-col gap-2">
         {tasks.map((t) => <DraggableCard key={t.id} task={t} />)}
-        {tasks.length === 0 && <p className="rounded-lg border border-dashed border-slate-300 p-4 text-center text-xs text-slate-400">Drop tasks here</p>}
+        {tasks.length === 0 && <p className="rounded-lg border border-dashed border-line-strong p-4 text-center text-xs text-ink-4">Drop tasks here</p>}
       </div>
     </section>
   );

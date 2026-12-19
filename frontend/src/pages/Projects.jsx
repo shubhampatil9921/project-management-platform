@@ -36,12 +36,12 @@ export default function Projects() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Projects</h1>
-          <p className="text-sm text-slate-500">Projects you own or have been added to.</p>
+          <p className="text-sm text-ink-3">Projects you own or have been added to.</p>
         </div>
         <Button onClick={() => setShowCreate(true)}>New project</Button>
       </div>
 
-      <div className="grid gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-[1fr_12rem]">
+      <div className="grid gap-3 rounded-xl border border-line bg-surface p-4 sm:grid-cols-[1fr_12rem]">
         <Input aria-label="Search projects" placeholder="Search projects…" value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} />
         <Select aria-label="Filter by status" value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }}>
           <option value="">All statuses</option>
@@ -64,14 +64,14 @@ export default function Projects() {
         <>
           <div className={cx('grid gap-4 sm:grid-cols-2 lg:grid-cols-3', listApi.isLoading && 'opacity-60 transition-opacity')}>
             {result.items.map((p) => (
-              <Link key={p.id} to={`/projects/${p.id}`} className="flex flex-col rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-teal-600">
+              <Link key={p.id} to={`/projects/${p.id}`} className="flex flex-col rounded-xl border border-line bg-surface p-4 transition-colors hover:border-brand">
                 <div className="flex items-start justify-between gap-2">
                   <h2 className="font-semibold leading-snug">{p.name}</h2>
                   <StatusBadge status={p.status} />
                 </div>
-                <p className="mt-1 line-clamp-2 min-h-10 text-sm text-slate-500">{p.description || 'No description'}</p>
+                <p className="mt-1 line-clamp-2 min-h-10 text-sm text-ink-3">{p.description || 'No description'}</p>
                 <div className="mt-4"><ProgressBar value={p.completed_task_count} max={p.task_count} /></div>
-                <p className="mt-3 text-xs text-slate-500">{p.member_count} {p.member_count === 1 ? 'member' : 'members'} · owned by {p.owner.full_name}</p>
+                <p className="mt-3 text-xs text-ink-3">{p.member_count} {p.member_count === 1 ? 'member' : 'members'} · owned by {p.owner.full_name}</p>
               </Link>
             ))}
           </div>
